@@ -12,6 +12,7 @@ let operator = '';
 
 const numbers = document.querySelectorAll('.number')
 const operators = document.querySelectorAll('.operator')
+const equals = document.getElementById('equals')
 
 
 function getNums() {
@@ -26,21 +27,6 @@ function getNums() {
         }
     })
     })
-//  if (!operator) {
-//     numbers.forEach(btn => {
-//     btn.addEventListener('click', () => {
-//         num1 += btn.textContent
-//         console.log(num1)
-//     })
-//     })
-//  } else {
-//     numbers.forEach(btn => {
-//     btn.addEventListener('click', () => {
-//         num2 += btn.textContent
-//         console.log(num2)
-//     })
-//     });
-//  }
 }
 
 function getOperator() {
@@ -50,30 +36,26 @@ function getOperator() {
         operator += btn.textContent
         console.log(operator)            
         }
-
     })
-    })
-    // if(!operator) {
-    //    operators.forEach(btn => {
-    //     btn.addEventListener('click', () => {
-    //         operator += btn.textContent
-    //         console.log(operator)
-    //     })
-    // }) 
-    // }
-    
+    })    
 }
+
+equals.addEventListener('click', operate)
 
 
 function operate() {
-    if (operator === sum) {
-        return num1 + num2;
-    } else if (operator === subtract) {
-        return num1 - num2;
-    } else if (operator === multiply) {
-        return num1 * num2;
-    } else if (operator === divide) {
-        return num1 / num2;
+    if (operator === '+') {
+        // return num1 + num2;
+        console.log(num1 + num2)
+    } else if (operator === '-') {
+        // return num1 - num2;
+        console.log(num1 - num2)
+    } else if (operator === '*') {
+        // return num1 * num2;
+        console.log(num1 * num2)
+    } else if (operator === '/') {
+        // return num1 / num2;
+        console.log(num1 / num2)
     }
 }
 
