@@ -15,23 +15,53 @@ const operators = document.querySelectorAll('.operator')
 
 
 function getNums() {
- if (operator === '') {
     numbers.forEach(btn => {
     btn.addEventListener('click', () => {
-        num1 += btn.textContent
-        console.log(num1)
-        console.log(typeof(num1))
+        if (!operator) {
+            num1 += btn.textContent
+            console.log(num1)
+        } else {
+            num2 += btn.textContent
+            console.log(num2)
+        }
     })
     })
- } else {
-    numbers.forEach(btn => {
+//  if (!operator) {
+//     numbers.forEach(btn => {
+//     btn.addEventListener('click', () => {
+//         num1 += btn.textContent
+//         console.log(num1)
+//     })
+//     })
+//  } else {
+//     numbers.forEach(btn => {
+//     btn.addEventListener('click', () => {
+//         num2 += btn.textContent
+//         console.log(num2)
+//     })
+//     });
+//  }
+}
+
+function getOperator() {
+    operators.forEach(btn => {
     btn.addEventListener('click', () => {
-        num2 += btn.textContent
-        console.log(num1)
-        console.log(typeof(num2))
+        if (!operator) {
+        operator += btn.textContent
+        console.log(operator)            
+        }
+
     })
-    });
- }
+    })
+    // if(!operator) {
+    //    operators.forEach(btn => {
+    //     btn.addEventListener('click', () => {
+    //         operator += btn.textContent
+    //         console.log(operator)
+    //     })
+    // }) 
+    // }
+    
 }
 
 
@@ -46,3 +76,6 @@ function operate() {
         return num1 / num2;
     }
 }
+
+getNums()
+getOperator()
