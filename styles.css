@@ -1,0 +1,20 @@
+#calculatorBody {
+    height: 75vh;
+    width: 50vh;
+    border: 5px solid red;
+    margin: 0 auto;   
+}
+
+#calculatorScreen {
+    height: 12vh;
+    width: 40vh;
+    border: 5px solid red;
+    margin: 3vh auto;
+}
+
+#calculatorButtons {
+    height: 50vh;
+    width: 40vh;
+    border: 5px solid red;
+    margin: 0 auto;
+}
