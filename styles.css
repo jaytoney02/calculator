@@ -1,21 +1,31 @@
 #calculatorBody {
     height: 65vh;
     width: 50vh;
-    border: 5px solid red;
+    background-color: rgb(34, 90, 220);
+    border: 5px solid blue;
     margin: 0 auto;   
+    border-radius: 10px;
 }
 
 #calculatorScreen {
     height: 12vh;
     width: 40vh;
-    border: 5px solid red;
+    border: 5px solid rgb(71, 71, 71);
+    background-color: rgb(77, 205, 94);
     margin: 3vh auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: end;
+}
+
+#calculatorText {
+    font-size: 40px;
+    margin-right: 7px;
 }
 
 #calculatorButtons {
     height: 40vh;
     width: 40vh;
-    border: 5px solid red;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -26,5 +36,7 @@
 button {
     height: 70px;
     width: 70px;
-    /* margin: 5px; */
+    border: 2px solid gray;
+    border-radius: 10px;
+    font-size: 30px;
 }
