@@ -18,6 +18,7 @@ const numbers = document.querySelectorAll('.number')
 const operators = document.querySelectorAll('.operator')
 const equals = document.getElementById('equals')
 const clear = document.getElementById('clear')
+const screen = document.getElementById('calculatorText')
 
 function getNums() {
     numbers.forEach(btn => {
@@ -25,9 +26,13 @@ function getNums() {
         if (!operator) {
             num1 += btn.textContent
             console.log(`num1: ${num1}`)
+            // screen.innerHTML = ''
+            screen.textContent += btn.textContent;
         } else {
             num2 += btn.textContent
             console.log(`num2: ${num2}`)
+            screen.innerHTML = ''
+            screen.textContent += btn.textContent
         }
     })
     })
@@ -37,6 +42,7 @@ function getOperator() {
     operators.forEach(btn => {
     btn.addEventListener('click', () => {
         if (num1) {
+        // checks that num1 is truthy so operator is not called before it
             if (!operator) {
                 operator += btn.textContent
                 console.log(operator)            
@@ -55,42 +61,55 @@ function getOperator() {
     })    
 }
 
-equals.addEventListener('click', operate)
+equals.addEventListener('click', () => {
+    if (num1 && num2 && operator) {
+    operate()
+    num1 = '';
+    num2 = '';
+    operator = '';        
+    }
+
+    
+})
 clear.addEventListener('click', () => {
+    screen.innerHTML = ''
     num1 = '';
     num2 = '';
     operator = '';
+    console.log('cleared')
 })
 
 
 function operate() {
-    let result;
+
     if (operator === '+') {
-        result = +num1 + +num2
-        num1 = result
-        num2 = ""
-        console.log(`answer: ${num1}`)
+        num1 = +num1 + +num2
+        num2 = ''
+        console.log(`answer: ${+num1.toFixed(3)}`)
+        screen.textContent = +num1.toFixed(3)
     } else if (operator === '-') {
-        result = +num1 - +num2
-        num1 = result
-        num2 = ""
-        console.log(`answer: ${num1}`)
+        num1 = +num1 - +num2
+        num2 = ''
+        console.log(`answer: ${+num1.toFixed(3)}`)
+        screen.textContent = +num1.toFixed(3)
     } else if (operator === 'x') {
-        result = +num1 * +num2
-        num1 = result
-        num2 = ""
-        console.log(`answer: ${num1}`)
+        num1 = +num1 * +num2
+        num2 = ''
+        console.log(`answer: ${+num1.toFixed(3)}`)
+        screen.textContent = +num1.toFixed(3)
     } else if (operator === '÷') {
         if (+num2 === 0) {
             console.log('Naughty Naughty! Start Over')
+            screen.textContent = 'Naughty! Start over'
             num1 = '';
             num2 = '';
             operator = '';
         } else {
-            result = +num1 / +num2
-            num1 = result
-            num2 = ""
-        console.log(`answer: ${num1}`)
+ 
+            num1 = +num1 / +num2
+            num2 = ''
+        console.log(`answer: ${+num1.toFixed(3)}`)
+        screen.textContent = +num1.toFixed(3)
         }
         
     }
