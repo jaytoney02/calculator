@@ -4,6 +4,10 @@
 //  if operator has been called, all numbers pressed will append to num2
 // make other function that takes those three variables and gives an output
 
+// when I press operator second time
+// operate function is called
+// the result of operate function becomes the new value of num1
+// num2 becomes falsy
 
 let num1 = '';
 let num2 = '';
@@ -44,18 +48,31 @@ equals.addEventListener('click', operate)
 
 
 function operate() {
+    let result;
     if (operator === '+') {
-        // return num1 + num2;
-        console.log(num1 + num2)
+        result = +num1 + +num2
+        num1 = result
+        num2 = ""
+        operator = ""
+        console.log(num1)
     } else if (operator === '-') {
-        // return num1 - num2;
-        console.log(num1 - num2)
-    } else if (operator === '*') {
-        // return num1 * num2;
-        console.log(num1 * num2)
-    } else if (operator === '/') {
-        // return num1 / num2;
-        console.log(num1 / num2)
+        result = +num1 - +num2
+        num1 = result
+        num2 = ""
+        operator = ""
+        console.log(num1)
+    } else if (operator === 'x') {
+        result = +num1 * +num2
+        num1 = result
+        num2 = ""
+        operator = ""        
+        console.log(num1)
+    } else if (operator === '÷') {
+        result = +num1 / +num2
+        num1 = result
+        num2 = ""
+        operator = ""        
+        console.log(num1)
     }
 }
 
