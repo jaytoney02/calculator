@@ -8,7 +8,7 @@
 // operate function is called
 // the result of operate function becomes the new value of num1
 // num2 becomes falsy
-
+console.log('javascript works')
 let num1 = '';
 let num2 = '';
 let operator = '';
@@ -37,8 +37,17 @@ function getOperator() {
     operators.forEach(btn => {
     btn.addEventListener('click', () => {
         if (!operator) {
-        operator += btn.textContent
-        console.log(operator)            
+            operator += btn.textContent
+            console.log(operator)            
+        } else if (num1 && num2) {
+            operate()
+            operator = ''
+            operator += btn.textContent
+            console.log(operator)
+        } else if (num1) {
+            operator = ''
+            operator += btn.textContent
+            console.log(operator)
         }
     })
     })    
@@ -53,26 +62,22 @@ function operate() {
         result = +num1 + +num2
         num1 = result
         num2 = ""
-        operator = ""
-        console.log(num1)
+        console.log(`answer: ${num1}`)
     } else if (operator === '-') {
         result = +num1 - +num2
         num1 = result
         num2 = ""
-        operator = ""
-        console.log(num1)
+        console.log(`answer: ${num1}`)
     } else if (operator === 'x') {
         result = +num1 * +num2
         num1 = result
         num2 = ""
-        operator = ""        
-        console.log(num1)
+        console.log(`answer: ${num1}`)
     } else if (operator === '÷') {
         result = +num1 / +num2
         num1 = result
         num2 = ""
-        operator = ""        
-        console.log(num1)
+        console.log(`answer: ${num1}`)
     }
 }
 
